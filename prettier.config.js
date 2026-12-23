@@ -1,0 +1,4 @@
+export default {
+  plugins: ["prettier-plugin-css-order", "prettier-plugin-tailwindcss"],
+  tailwindStylesheet: "./style.css",
+};
