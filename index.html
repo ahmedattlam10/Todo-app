@@ -14,11 +14,74 @@
     <title>Frontend Mentor | Todo app</title>
   </head>
   <body>
-    Todo
+    <header>
+      <h1>Todo</h1>
+      <button type="button" aria-label="Switch to light mode">
+        <img src="./images/icon-sun.svg" alt="" />
+      </button>
+    </header>
 
-    <!-- Add dynamic number -->
-    items left All Active Completed Clear Completed Drag and drop to reorder
-    list
+    <main>
+      <form>
+        <label for="todo-input" class="sr-only">Create a new todo</label>
+        <input
+          id="todo-input"
+          type="text"
+          name="TodoInput"
+          placeholder="Create a new todo"
+          required
+        />
+        <button type="submit" disabled aria-label="Add a new todo">+</button>
+      </form>
+
+      <ul></ul>
+      <template>
+        <li>
+          <div>
+            <input type="checkbox" />
+            <label></label>
+          </div>
+          <button type="button" aria-label="Remove todo">
+            <img src="./images/icon-cross.svg" alt="" />
+          </button>
+        </li>
+      </template>
+
+      <div>
+        <p></p>
+        <fieldset>
+          <legend class="sr-only">Select filter method</legend>
+
+          <input
+            id="all-todos"
+            type="radio"
+            name="FilterMethod"
+            value="All"
+            checked
+          />
+          <label for="all-todos">All</label>
+
+          <input
+            id="active-todos"
+            type="radio"
+            name="FilterMethod"
+            value="Active"
+          />
+          <label for="active-todos">Active</label>
+
+          <input
+            id="completed-todos"
+            type="radio"
+            name="FilterMethod"
+            value="Completed"
+          />
+          <label for="completed-todos">Completed</label>
+        </fieldset>
+        <button type="button">Clear Completed</button>
+      </div>
+
+      <p>Drag and drop to reorder list</p>
+    </main>
 
     <script src="./main.js" type="module"></script>
   </body>
