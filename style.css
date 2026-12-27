@@ -1,1 +1,93 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-josefinsans: "Josefin Sans", sans-serif;
+
+  /* Shared colors */
+  --color-blue-500-clr: hsl(220, 98%, 61%);
+  --color-gray-600-clr: hsl(236, 9%, 61%);
+  --color-purple-300-clr: hsl(234, 39%, 85%);
+  --color-linear-start-clr: hsl(192, 100%, 67%);
+  --color-linear-end-clr: hsl(280, 87%, 65%);
+
+  /* Light theme */
+  --color-navy-850-clr: hsl(235, 19%, 35%);
+  --color-gray-300-clr: hsl(233, 11%, 84%);
+  --color-gray-50-clr: hsl(0, 0%, 98%);
+
+  /* Dark theme */
+  --color-navy-950-clr: hsl(235, 21%, 11%);
+  --color-navy-900-clr: hsl(235, 24%, 19%);
+  --color-purple-100-clr: hsl(236, 33%, 92%);
+  --color-purple-600-clr: hsl(235, 16%, 43%);
+  --color-purple-700-clr: hsl(233, 14%, 35%);
+  --color-purple-800-clr: hsl(237, 14%, 26%);
+}
+
+:root {
+  --checkbox-bg: white;
+  --linear-gradient-bg: linear-gradient(
+    135deg,
+    var(--color-linear-start-clr),
+    var(--color-linear-end-clr)
+  );
+  --focus-color: var(--color-blue-500-clr);
+}
+
+.dark {
+  --checkbox-bg: var(--color-navy-900-clr);
+  --focus-color: white;
+}
+
+@layer base {
+  :focus-visible,
+  form:focus-within,
+  input[type="radio"]:focus-visible + label {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 3px;
+  }
+}
+
+@utility check-gradient-border {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--checkbox-bg), var(--checkbox-bg)) padding-box,
+    var(--linear-gradient-bg) border-box;
+}
+
+@utility check-completed {
+  border-color: transparent;
+  background:
+    url("./images/icon-check.svg") center / 12px no-repeat,
+    var(--linear-gradient-bg) border-box;
+}
+
+@utility scale-btn {
+  @apply cursor-pointer transition-[scale] duration-300 ease-in-out hover:scale-110;
+}
+
+.form,
+.todos-list,
+.items-left,
+.filtering-set,
+.clear-completed-btn {
+  @apply bg-white dark:bg-navy-900-clr;
+}
+
+input[type="radio"] + label {
+  transition: color 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+input[type="radio"]:checked + label {
+  color: var(--color-blue-500-clr);
+}
+.dark input[type="radio"]:not(:checked) + label:hover {
+  color: var(--color-purple-300-clr);
+}
+
+input[type="radio"]:not(:checked) + label:hover {
+  color: var(--color-navy-850-clr);
+}

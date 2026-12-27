@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,78 +10,153 @@
       sizes="32x32"
       href="./images/favicon-32x32.png"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100..700&display=swap"
+      rel="stylesheet"
+    />
 
     <title>Frontend Mentor | Todo app</title>
   </head>
-  <body>
-    <header>
-      <h1>Todo</h1>
-      <button type="button" aria-label="Switch to light mode">
-        <img src="./images/icon-sun.svg" alt="" />
-      </button>
-    </header>
+  <body
+    class="bg-gray-50-clr bg-[url(./images/bg-mobile-light.jpg)] bg-size-[100%_auto] bg-top bg-no-repeat px-4 py-12 font-josefinsans text-xs md:bg-[url(./images/bg-desktop-light.jpg)] md:text-lg dark:bg-navy-950-clr dark:bg-[url(./images/bg-mobile-dark.jpg)] md:dark:bg-[url(./images/bg-desktop-dark.jpg)]"
+  >
+    <div class="mx-auto max-w-82 md:max-w-135">
+      <header class="flex items-center justify-between">
+        <h1
+          class="text-3xl leading-none font-bold tracking-[10px] text-white md:text-[2.5rem]"
+        >
+          TODO
+        </h1>
+        <button
+          type="button"
+          aria-label="Switch to light mode"
+          class="scale-btn"
+        >
+          <img src="./images/icon-sun.svg" alt="" />
+        </button>
+      </header>
 
-    <main>
-      <form>
-        <label for="todo-input" class="sr-only">Create a new todo</label>
-        <input
-          id="todo-input"
-          type="text"
-          name="TodoInput"
-          placeholder="Create a new todo"
-          required
-        />
-        <button type="submit" disabled aria-label="Add a new todo">+</button>
-      </form>
-
-      <ul></ul>
-      <template>
-        <li>
-          <div>
-            <input type="checkbox" />
-            <label></label>
-          </div>
-          <button type="button" aria-label="Remove todo">
-            <img src="./images/icon-cross.svg" alt="" />
+      <main class="mt-10 md:mt-12">
+        <form
+          class="form flex flex-row-reverse items-center gap-4 rounded-md p-4 shadow-[0px_25px_20px] shadow-black/10 md:gap-6 md:p-6 dark:shadow-black/40"
+        >
+          <label for="todo-input" class="sr-only">Create a new todo</label>
+          <input
+            id="todo-input"
+            type="text"
+            name="TodoInput"
+            placeholder="Create a new todo..."
+            required
+            class="min-w-0 flex-1 text-navy-850-clr caret-blue-500-clr outline-none placeholder:text-gray-600-clr dark:text-purple-100-clr"
+          />
+          <button
+            type="submit"
+            aria-label="Add a new todo"
+            class="grid size-6 shrink-0 place-items-center rounded-full border border-purple-300-clr text-purple-300-clr enabled:scale-btn enabled:border-transparent enabled:bg-linear-135 enabled:from-linear-start-clr enabled:to-linear-end-clr enabled:bg-origin-border enabled:text-white disabled:cursor-not-allowed dark:border-purple-800-clr dark:text-purple-800-clr"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="M12 5v14" />
+            </svg>
           </button>
-        </li>
-      </template>
+        </form>
 
-      <div>
-        <p></p>
-        <fieldset>
-          <legend class="sr-only">Select filter method</legend>
+        <ul
+          class="todos-list mt-4 rounded-t-md shadow-[0px_100px_20px] shadow-black/10 md:mt-6 dark:shadow-black/40"
+        >
+          <li
+            class="flex items-center justify-between gap-2 border-b border-b-purple-300-clr p-4 md:p-6 dark:border-b-purple-800-clr"
+          >
+            <div class="flex items-center gap-4 md:gap-6">
+              <input
+                id="check-box"
+                type="checkbox"
+                class="peer size-6 shrink-0 cursor-pointer appearance-none rounded-full border border-purple-300-clr checked:check-completed not-checked:hover:check-gradient-border dark:border-purple-800-clr"
+              />
+              <label
+                for="check-box"
+                class="cursor-pointer wrap-anywhere text-navy-850-clr peer-checked:text-gray-300-clr peer-checked:line-through dark:text-purple-100-clr dark:peer-checked:text-purple-700-clr"
+                >study react
+              </label>
+            </div>
+            <button
+              type="button"
+              aria-label="Remove todo"
+              class="shrink-0 scale-btn"
+            >
+              <img src="./images/icon-cross.svg" alt="" />
+            </button>
+          </li>
+        </ul>
+        <template> </template>
 
-          <input
-            id="all-todos"
-            type="radio"
-            name="FilterMethod"
-            value="All"
-            checked
-          />
-          <label for="all-todos">All</label>
+        <div
+          class="grid grid-cols-2 gap-y-4 text-gray-600-clr md:grid-cols-3 md:text-sm dark:text-purple-600-clr"
+        >
+          <p class="items-left rounded-bl-md py-4 pl-4 md:py-6 md:pl-6">
+            5 items left
+          </p>
+          <fieldset
+            class="filtering-set order-3 col-span-2 flex items-center justify-center gap-4 rounded-md p-4 text-sm font-bold max-md:shadow-[0px_25px_20px] max-md:shadow-black/10 md:order-0 md:col-span-1 md:rounded-none md:px-0 md:py-6 max-md:dark:shadow-black/40"
+          >
+            <legend class="sr-only">Select filter method</legend>
 
-          <input
-            id="active-todos"
-            type="radio"
-            name="FilterMethod"
-            value="Active"
-          />
-          <label for="active-todos">Active</label>
+            <input
+              id="all-todos"
+              type="radio"
+              name="FilterMethod"
+              value="All"
+              checked
+              class="sr-only"
+            />
+            <label for="all-todos">All</label>
 
-          <input
-            id="completed-todos"
-            type="radio"
-            name="FilterMethod"
-            value="Completed"
-          />
-          <label for="completed-todos">Completed</label>
-        </fieldset>
-        <button type="button">Clear Completed</button>
-      </div>
+            <input
+              id="active-todos"
+              type="radio"
+              name="FilterMethod"
+              value="Active"
+              class="sr-only"
+            />
+            <label for="active-todos">Active</label>
 
-      <p>Drag and drop to reorder list</p>
-    </main>
+            <input
+              id="completed-todos"
+              type="radio"
+              name="FilterMethod"
+              value="Completed"
+              class="sr-only"
+            />
+            <label for="completed-todos">Completed</label>
+          </fieldset>
+          <button
+            type="button"
+            class="clear-completed-btn cursor-pointer rounded-br-md py-4 pr-4 text-right transition-[color] duration-300 ease-in-out hover:text-navy-850-clr md:py-6 md:pr-6 dark:hover:text-purple-300-clr"
+          >
+            Clear Completed
+          </button>
+        </div>
+
+        <p
+          class="mt-10 text-center text-sm text-gray-600-clr md:mt-6 dark:text-purple-600-clr"
+        >
+          Drag and drop to reorder list
+        </p>
+      </main>
+    </div>
 
     <script src="./main.js" type="module"></script>
   </body>
