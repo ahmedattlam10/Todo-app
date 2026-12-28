@@ -30,6 +30,7 @@
           TODO
         </h1>
         <button
+          id="theme-btn"
           type="button"
           aria-label="Switch to light mode"
           class="scale-btn"
@@ -52,7 +53,9 @@
             class="min-w-0 flex-1 text-navy-850-clr caret-blue-500-clr outline-none placeholder:text-gray-600-clr dark:text-purple-100-clr"
           />
           <button
+            id="add-todo-btn"
             type="submit"
+            disabled
             aria-label="Add a new todo"
             class="grid size-6 shrink-0 place-items-center rounded-full border border-purple-300-clr text-purple-300-clr enabled:scale-btn enabled:border-transparent enabled:bg-linear-135 enabled:from-linear-start-clr enabled:to-linear-end-clr enabled:bg-origin-border enabled:text-white disabled:cursor-not-allowed dark:border-purple-800-clr dark:text-purple-800-clr"
           >
@@ -75,21 +78,22 @@
         </form>
 
         <ul
+          id="todos-list"
+          hidden
           class="todos-list mt-4 rounded-t-md shadow-[0px_100px_20px] shadow-black/10 md:mt-6 dark:shadow-black/40"
-        >
+        ></ul>
+        <template>
           <li
             class="flex items-center justify-between gap-2 border-b border-b-purple-300-clr p-4 md:p-6 dark:border-b-purple-800-clr"
           >
             <div class="flex items-center gap-4 md:gap-6">
               <input
-                id="check-box"
                 type="checkbox"
                 class="peer size-6 shrink-0 cursor-pointer appearance-none rounded-full border border-purple-300-clr checked:check-completed not-checked:hover:check-gradient-border dark:border-purple-800-clr"
               />
               <label
-                for="check-box"
                 class="cursor-pointer wrap-anywhere text-navy-850-clr peer-checked:text-gray-300-clr peer-checked:line-through dark:text-purple-100-clr dark:peer-checked:text-purple-700-clr"
-                >study react
+              >
               </label>
             </div>
             <button
@@ -100,15 +104,17 @@
               <img src="./images/icon-cross.svg" alt="" />
             </button>
           </li>
-        </ul>
-        <template> </template>
+        </template>
 
         <div
+          id="todo-controls-panel"
+          hidden
           class="grid grid-cols-2 gap-y-4 text-gray-600-clr md:grid-cols-3 md:text-sm dark:text-purple-600-clr"
         >
-          <p class="items-left rounded-bl-md py-4 pl-4 md:py-6 md:pl-6">
-            5 items left
-          </p>
+          <p
+            id="items-counter"
+            class="items-left rounded-bl-md py-4 pl-4 md:py-6 md:pl-6"
+          ></p>
           <fieldset
             class="filtering-set order-3 col-span-2 flex items-center justify-center gap-4 rounded-md p-4 text-sm font-bold max-md:shadow-[0px_25px_20px] max-md:shadow-black/10 md:order-0 md:col-span-1 md:rounded-none md:px-0 md:py-6 max-md:dark:shadow-black/40"
           >
@@ -151,6 +157,8 @@
         </div>
 
         <p
+          id="drag-drop-hint"
+          hidden
           class="mt-10 text-center text-sm text-gray-600-clr md:mt-6 dark:text-purple-600-clr"
         >
           Drag and drop to reorder list
