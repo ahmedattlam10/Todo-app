@@ -1,6 +1,6 @@
 import "./style.css";
 
-// Dom elements:-
+// DOM elements:-
 
 // Theme switcher
 const themeBtn = document.querySelector("#theme-btn");
@@ -15,15 +15,24 @@ const addTodoBtn = document.querySelector("#add-todo-btn");
 const todosListEl = document.querySelector("#todos-list");
 const todoItemTemplate = document.querySelector("template");
 
-// Todo conrols panel
+// Todo controls panel
 const todoControlsPanelEl = document.querySelector("#todo-controls-panel");
 const itemsCounterEl = document.querySelector("#items-counter");
+
+// Filter controls
+const filterInputs = Array.from(
+  document.querySelectorAll("[name='FilterMethod']"),
+);
+
+// Clear completed
+const clearCompletedBtn = document.querySelector("#clear-completed-btn");
 
 // Drag and drop hint
 const dragDropHintEl = document.querySelector("#drag-drop-hint");
 
 // Application state:-
-const todosArr = [];
+let todosArr = [];
+let currentFilter = filterInputs.find((input) => input.checked)?.value ?? "All";
 
 // Functions:-
 
@@ -48,16 +57,50 @@ function renderTodo(todoInfoObject) {
   const todoItemClone = todoItemTemplate.content.cloneNode(true);
   const todoItemEl = todoItemClone.firstElementChild;
   const todoLabel = todoItemEl.querySelector("label");
-  const todoCheckBox = todoItemEl.querySelector("input");
+  const todoCheckbox = todoItemEl.querySelector("input");
+  const removeTodoBtn = todoItemEl.querySelector("button");
 
   todoLabel.textContent = todoInfoObject.text;
   todoLabel.htmlFor = todoInfoObject.id;
-  todoCheckBox.id = todoInfoObject.id;
-  todoCheckBox.checked = todoInfoObject.completed;
-  todoItemEl.querySelector("button").ariaLabel =
-    `Remove ${todoInfoObject.text} from the todos list`;
+  todoCheckbox.id = todoInfoObject.id;
+  todoCheckbox.checked = todoInfoObject.completed;
+  removeTodoBtn.ariaLabel = `Remove ${todoInfoObject.text} from the todos list`;
 
   todosListEl.append(todoItemEl);
+
+  todoCheckbox.addEventListener("change", () => {
+    todoInfoObject.completed = todoCheckbox.checked;
+    updateItemsCounter();
+
+    if (currentFilter !== "All") {
+      todoItemEl.remove();
+    }
+  });
+
+  removeTodoBtn.addEventListener("click", () => {
+    const todoIndex = todosArr.indexOf(todoInfoObject);
+
+    if (todoIndex !== -1) {
+      todosArr.splice(todoIndex, 1);
+      todoItemEl.remove();
+      updateItemsCounter();
+      updateTodoListVisibility();
+    }
+  });
+}
+
+function renderFilteredTodos() {
+  todosListEl.replaceChildren();
+
+  for (let j = 0; j < todosArr.length; j++) {
+    if (
+      currentFilter === "All" ||
+      (currentFilter === "Active" && !todosArr[j].completed) ||
+      (currentFilter === "Completed" && todosArr[j].completed)
+    ) {
+      renderTodo(todosArr[j]);
+    }
+  }
 }
 
 function updateItemsCounter() {
@@ -70,6 +113,7 @@ function updateItemsCounter() {
 
 function updateTodoListVisibility() {
   const isVisible = todosArr.length > 0;
+
   todosListEl.hidden = !isVisible;
   todoControlsPanelEl.hidden = !isVisible;
   dragDropHintEl.hidden = !isVisible;
@@ -96,9 +140,23 @@ form.addEventListener("submit", (e) => {
     todoInput.value = "";
     addTodoBtn.disabled = true;
 
-    renderTodo(todoInfoObject);
+    if (currentFilter !== "Completed") renderTodo(todoInfoObject);
 
     updateItemsCounter();
     updateTodoListVisibility();
   }
+});
+
+for (let i = 0; i < filterInputs.length; i++) {
+  filterInputs[i].addEventListener("change", () => {
+    currentFilter = filterInputs[i].value;
+    renderFilteredTodos();
+  });
+}
+
+clearCompletedBtn.addEventListener("click", () => {
+  todosArr = todosArr.filter((todo) => !todo.completed);
+
+  renderFilteredTodos();
+  updateTodoListVisibility();
 });
