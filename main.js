@@ -28,11 +28,22 @@ const filterInputs = Array.from(
 const clearCompletedBtn = document.querySelector("#clear-completed-btn");
 
 // Drag and drop hint
-const dragDropHintEl = document.querySelector("#drag-drop-hint");
+// TODO: Enable when drag and drop is implemented
+// const dragDropHintEl = document.querySelector("#drag-drop-hint");
 
 // Application state:-
 let todosArr = [];
 let currentFilter = filterInputs.find((input) => input.checked)?.value ?? "All";
+
+// Local storage
+const storedTheme = localStorage.getItem("theme");
+let storedTodos;
+try {
+  storedTodos = JSON.parse(localStorage.getItem("todos"));
+} catch {
+  storedTodos = [];
+}
+const storedFilter = localStorage.getItem("stored-filter");
 
 // Functions:-
 
@@ -70,6 +81,8 @@ function renderTodo(todoInfoObject) {
 
   todoCheckbox.addEventListener("change", () => {
     todoInfoObject.completed = todoCheckbox.checked;
+    storeTodos();
+
     updateItemsCounter();
 
     if (currentFilter !== "All") {
@@ -85,6 +98,8 @@ function renderTodo(todoInfoObject) {
       todoItemEl.remove();
       updateItemsCounter();
       updateTodoListVisibility();
+
+      storeTodos();
     }
   });
 }
@@ -113,16 +128,58 @@ function updateItemsCounter() {
 
 function updateTodoListVisibility() {
   const isVisible = todosArr.length > 0;
+  if (!isVisible) {
+    applyFilter("All");
+    storeFilter();
+  }
 
   todosListEl.hidden = !isVisible;
   todoControlsPanelEl.hidden = !isVisible;
-  dragDropHintEl.hidden = !isVisible;
+  // dragDropHintEl.hidden = !isVisible;
+}
+
+function storeTodos() {
+  localStorage.setItem("todos", JSON.stringify(todosArr));
+}
+
+function storeFilter() {
+  localStorage.setItem("stored-filter", currentFilter);
+}
+
+function applyFilter(filterValue) {
+  const matchingFilterInput = filterInputs.find(
+    (input) => input.value === filterValue,
+  );
+
+  if (matchingFilterInput) {
+    currentFilter = filterValue;
+    matchingFilterInput.checked = true;
+  }
+}
+
+// Initialization:-
+
+if (storedTheme === "light") {
+  document.querySelector("html").classList.remove("dark");
+  applyTheme(true);
+}
+
+if (Array.isArray(storedTodos)) {
+  todosArr = storedTodos;
+  if (todosArr.length > 0 && storedFilter) {
+    applyFilter(storedFilter);
+  }
+
+  renderFilteredTodos();
+  updateItemsCounter();
+  updateTodoListVisibility();
 }
 
 // Event listeners:-
 
 themeBtn.addEventListener("click", () => {
   const isLight = !document.querySelector("html").classList.toggle("dark");
+  localStorage.setItem("theme", isLight ? "light" : "dark");
   applyTheme(isLight);
 });
 
@@ -144,6 +201,8 @@ form.addEventListener("submit", (e) => {
 
     updateItemsCounter();
     updateTodoListVisibility();
+
+    storeTodos();
   }
 });
 
@@ -151,6 +210,7 @@ for (let i = 0; i < filterInputs.length; i++) {
   filterInputs[i].addEventListener("change", () => {
     currentFilter = filterInputs[i].value;
     renderFilteredTodos();
+    storeFilter();
   });
 }
 
@@ -159,4 +219,6 @@ clearCompletedBtn.addEventListener("click", () => {
 
   renderFilteredTodos();
   updateTodoListVisibility();
+
+  storeTodos();
 });
