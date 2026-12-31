@@ -23,8 +23,8 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [View solution](<>)
-- Live Site URL: [View demo](<>)
+- Solution URL: [View solution](https://github.com/ahmedattlam10/Todo-app)
+- Live Site URL: [View demo](https://todo-app-phi-ecru-87.vercel.app/)
 
 ## My process
 
