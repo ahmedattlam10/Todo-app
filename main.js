@@ -51,7 +51,7 @@ const storedFilter = localStorage.getItem("stored-filter");
 
 function applyTheme(isLight) {
   themeBtn.ariaLabel = `Switch to ${isLight ? "dark" : "light"} mode`;
-  themeIcon.src = themeIcon.src = isLight ? moonIcon : sunIcon;
+  themeIcon.src = isLight ? moonIcon : sunIcon;
 }
 
 function addTodo(todoInputValue) {
