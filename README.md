@@ -19,7 +19,7 @@ Users should be able to:
 
 ### Screenshot
 
-![desktop-screenshot](./desktop-screenshot.png)
+![desktop-screenshot](./design/desktop-screenshot.png)
 
 ### Links
 
