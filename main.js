@@ -1,4 +1,6 @@
 import "./style.css";
+import moonIcon from "./images/icon-moon.svg";
+import sunIcon from "./images/icon-sun.svg";
 
 // DOM elements:-
 
@@ -49,7 +51,7 @@ const storedFilter = localStorage.getItem("stored-filter");
 
 function applyTheme(isLight) {
   themeBtn.ariaLabel = `Switch to ${isLight ? "dark" : "light"} mode`;
-  themeIcon.src = `./images/icon-${isLight ? "moon" : "sun"}.svg`;
+  themeIcon.src = themeIcon.src = isLight ? moonIcon : sunIcon;
 }
 
 function addTodo(todoInputValue) {
