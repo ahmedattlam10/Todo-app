@@ -88,6 +88,16 @@ function renderTodo(todoInfoObject) {
     updateItemsCounter();
 
     if (currentFilter !== "All") {
+      if (document.activeElement === todoCheckbox) {
+        const nextTodo = todoItemEl.nextElementSibling;
+        const previousTodo = todoItemEl.previousElementSibling;
+        nextTodo
+          ? nextTodo.querySelector("input").focus()
+          : previousTodo
+            ? previousTodo.querySelector("input").focus()
+            : todoInput.focus();
+      }
+
       todoItemEl.remove();
     }
   });
